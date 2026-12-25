@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小计 · 个人数据助手</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div id="shade"></div>
+  <aside>
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>小计
+      <button id="hide-nav" class="icon-button" title="收起侧栏" aria-label="收起侧栏" data-icon="PanelLeft"></button>
+    </div>
+    <button id="upload" class="primary" data-icon="Plus">导入表格</button>
+    <div id="personal"></div>
+    <h3>示例数据</h3>
+    <nav id="datasets"></nav>
+    <div id="history-head"><h3>最近提问</h3><button id="clear" class="text-button">清空</button></div>
+    <nav id="history"></nav>
+    <div class="side-bottom">
+      <button id="settings" data-icon="Settings2">分析设置<span id="mode">本地规则</span></button>
+      <button id="help" data-icon="CircleHelp">使用说明</button>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <button id="open-nav" class="icon-button" title="展开侧栏" aria-label="展开侧栏" data-icon="PanelLeft"></button>
+      <div id="source">小计</div>
+      <span id="tag">示例</span>
+      <div class="spacer"></div>
+      <label class="picker" data-icon="CalendarDays"><select aria-label="统计月份" id="month"></select><i data-icon="ChevronDown"></i></label>
+      <button id="print" data-icon="Download" title="打印或另存为 PDF"><span>导出报告</span></button>
+    </header>
+    <div class="workspace">
+      <section id="output" aria-live="polite"></section>
+      <div class="composer">
+        <div id="suggestions"></div>
+        <form id="ask">
+          <i data-icon="Sparkles"></i>
+          <input id="question" maxlength="400" placeholder="继续提问，例如「去掉房租，和上个月比呢？」" aria-label="输入问题" autocomplete="off" required>
+          <button type="submit" class="primary" title="发送问题" aria-label="发送问题" data-icon="ArrowUp"></button>
+        </form>
+        <div id="message" role="status"></div>
+      </div>
+    </div>
+  </main>
+  <dialog id="modal">
+    <div class="dialog-head"><h2></h2><button class="icon-button" data-icon="X" aria-label="关闭"></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
